@@ -52,6 +52,10 @@ the fixes are safe and repeatable.
 5. CHECK      Claude renders the fixed copy to PDF with LibreOffice and looks at every
       |         slide it changed
       |
+5b. REVIEW 2  Optional, recommended: a second model from another company (Gemini in the free
+      |         Antigravity app) reviews the same deck blind. Claude prepares the folder and merges
+      |         the results. See "A second review with Gemini" below.
+      |
 6. RE-UPLOAD  Upload the fixed .pptx to Google Drive (or send it on), and share the Fixes Log
 ```
 
@@ -97,7 +101,7 @@ Two rules sit above everything else:
 | `skills/olympiad-deck-review/SKILL.md` | The workflow Claude follows (short version) |
 | `skills/olympiad-deck-review/PLAYBOOK.md` | The full operating manual: extraction, rendering, solving, auditing, write-ups |
 | `skills/olympiad-deck-review/GOTCHAS.md` | Short list of mistakes that bite everyone once. Read this first |
-| `skills/olympiad-deck-review/templates/` | Fill-in templates: Review, Fixes Log, Verified Solutions (each with a made-up example) |
+| `skills/olympiad-deck-review/templates/` | Fill-in templates: Review, Fixes Log, Verified Solutions (each with a made-up example), and the Review 2 brief for a second model |
 | `skills/olympiad-deck-review/tools/pptx_fixer/` | Safe python-pptx helpers: fix text split across runs, move or clone shapes, add click animations, swap images |
 | `skills/olympiad-deck-review/tools/gslides_builder/` | Helpers that build Google Slides API requests, for the Google Slides connector route |
 | `skills/deck-builder/` | The deck-builder skill (pilot): `SKILL.md`, `scripts/deckkit.py`, draft figures, a full example |
@@ -122,6 +126,26 @@ See `skills/deck-builder/scripts/example_acids_bases.py` for a full 34-slide exa
 > Pictures are flagged as orange **ART NEEDED** boxes with a one-line brief, and the few figures Claude
 > draws carry a **DRAFT** tag. Better diagrams can be made by prompting a separate image or diagram
 > bot with those briefs, or by your art team.
+
+---
+
+## A second review with Gemini (Review 2)
+
+One model checking a deck will still miss things, because it tends to explain away its own mistakes.
+A second model from a different company makes different mistakes. So the skill runs two reviews:
+
+1. **Review 1** is Claude, as above. When it is done Claude says so and builds a folder named
+   `<deck> - review2` with the slide images, a map of which slides hold each question, and a brief
+   (`AGENT.md`). Nothing from Review 1 is in it, so the second review stays blind.
+2. **Review 2:** open the free [Antigravity](https://antigravity.google) app, File > Open Folder,
+   pick that folder, type **Follow AGENT.md** and wait for "done". (No Antigravity? Upload `deck.pdf`
+   to Gemini, paste `AGENT.md`, and save the replies in the folder's `out/`.)
+3. Tell Claude "Review 2 is back". It compares the two, re-solves every question where they disagree,
+   checks any extra defect against the slide itself, and updates the Review to say what each reviewer
+   found.
+
+It works the other way round too: if you already use Antigravity, run the review there first and
+let Claude do Review 2 from the same brief (`skills/olympiad-deck-review/templates/review2-agent.md`).
 
 ---
 

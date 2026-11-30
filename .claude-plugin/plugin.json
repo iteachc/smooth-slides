@@ -1,7 +1,7 @@
 {
   "name": "smooth-slides",
-  "version": "1.1.0",
-  "description": "Review, fix and build practice-test slide decks with Claude Code: verify answer keys from rendered slides, write a Review and Fixes Log for creators, apply content fixes to a copy of the .pptx, and (pilot) generate new class decks from a topic.",
+  "version": "1.2.0",
+  "description": "Review, fix and build practice-test slide decks with Claude Code: verify answer keys from rendered slides, write a Review and Fixes Log for creators, cross-check with a second model (Gemini via Antigravity), apply content fixes to a copy of the .pptx, and (pilot) generate new class decks from a topic.",
   "author": {
     "name": "iteachc"
   },
