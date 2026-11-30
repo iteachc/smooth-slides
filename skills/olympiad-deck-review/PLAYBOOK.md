@@ -26,7 +26,8 @@
 3. SOLVE     every question from scratch, BEFORE reading the answer key
 4. AUDIT     compare with the key; classify each defect by severity
 5. WRITE UP  Review + Fixes Log (and teaching notes if asked)
-6. FIX       edit a copy of the deck, then render-check it
+6. REVIEW 2  a second model from another company reviews blind; merge (see SKILL.md)
+7. FIX       edit a copy of the deck, then render-check it
 ```
 
 **Step 3 is the one that matters.** Real defects almost always surface because the
@@ -292,6 +293,7 @@ Add your own recurring findings here as you go.
 [ ] Cross-check questions against each other for contradictions
 [ ] Recompute all arithmetic on solution slides
 [ ] Write the Review and the Fixes Log
+[ ] Review 2: share folder for Gemini/Antigravity, merge, update the Method line
 [ ] Apply fixes to a NEW copy; render-check every touched slide
 [ ] Add any new recurring finding to section 9
 ```
