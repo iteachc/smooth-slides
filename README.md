@@ -136,7 +136,7 @@ Two rules sit above everything else:
 | Path | What it is |
 |---|---|
 | `.claude-plugin/` | Makes this repo installable as a Claude Code plugin |
-| `skills/olympiad-deck-review/SKILL.md` | The workflow The assistant follows (short version) |
+| `skills/olympiad-deck-review/SKILL.md` | Short guide to the content review workflow |
 | `skills/olympiad-deck-review/PLAYBOOK.md` | The full operating manual: extraction, rendering, solving, auditing, write-ups |
 | `skills/olympiad-deck-review/GOTCHAS.md` | Short list of mistakes that bite everyone once. Read this first |
 | `skills/olympiad-deck-review/templates/` | Fill-in templates: Review, Fixes Log, Verified Solutions (each with a made-up example), and the Review 2 brief for a second model |
