@@ -16,3 +16,23 @@ b*.json
 example_slide.json
 out/
 .claude/
+
+# Keep classroom material local. Allow the public teaching template.
+*.html
+*.htm
+!skills/show-tell-teaching-page/template.html
+*.docx
+*.webp
+*.mp4
+*.mov
+*.webm
+*.m4a
+*.wav
+*.srt
+*.vtt
+feedback*.md
+screenshots/
+recordings/
+private/
+exports/
+~$*
