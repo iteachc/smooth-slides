@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quadratics: a trap and a JEE question</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #111215; overflow: hidden; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #ececec; }
+  #stage { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; background: #1b1d22; overflow: hidden; }
+  .slide { position: absolute; inset: 0; padding: 28px 40px; box-sizing: border-box; display: none; }
+  .slide.active { display: block; }
+  h1 { font-size: 50px; margin: 230px 0 14px; }
+  h2 { font-size: 28px; margin: 0 0 14px; }
+  .cols { display: grid; grid-template-columns: 610px minmax(0, 1fr); gap: 30px; }
+  .left p { font-size: 19.5px; margin: 0 0 10px; line-height: 1.35; }
+  .right { display: flex; flex-direction: column; gap: 8px; }
+  .card { border: 2px solid #d9d9d9; border-radius: 22px; padding: 12px 18px; font-size: 15px; line-height: 1.35; }
+  .card .ct { font-size: 16px; margin-bottom: 6px; }
+  .card p { margin: 0 0 6px; }
+  .lab { color: #f5c38e; font-weight: 600; }
+  .step:not(.on) { visibility: hidden; }
+  .step { opacity: 0; transition: opacity .35s; }
+  .step.on { opacity: 1; }
+  .b { color: #9ccff2; } .p { color: #f5c38e; } .y { color: #f2e7a0; } .l { color: #cdb9f2; } .d { color: #9aa0a8; } .k { font-weight: 700; }
+  .big { font-size: 24px !important; }
+  math { font-size: 1.15em; math-style: normal; }
+  .left p:has(mfrac) { margin-bottom: 14px; }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 26px; font-size: 19px; color: #c8ccd2; margin: 0 0 12px; }
+  .f { font-family: "Cambria Math", "Segoe UI", serif; }
+  svg.g { width: 100%; height: auto; background: #1b1d22; border: 1px solid #2e3138; border-radius: 8px; touch-action: none; display: block; }
+  .handle { cursor: grab; }
+  .ro { font-size: 15.5px; line-height: 1.4; min-height: 44px; }
+  .ctl { font-size: 13px; color: #8a9099; }
+  .ctl button { font: inherit; font-size: 13px; background: #23262c; color: #ececec; border: 1px solid #4a4f58; border-radius: 5px; padding: 2px 9px; cursor: pointer; margin-left: 6px; }
+  .ctl input[type=range] { width: 300px; vertical-align: middle; }
+  #ink { position: absolute; inset: 0; width: 1280px; height: 720px; pointer-events: none; z-index: 5; }
+  #ink.on { pointer-events: auto; cursor: crosshair; }
+  #penbtn { position: absolute; top: 12px; right: 14px; z-index: 7; width: 38px; height: 38px; border-radius: 50%;
+            background: #23262c; border: 1px solid #4a4f58; display: flex; align-items: center; justify-content: center;
+            cursor: pointer; opacity: .55; transition: opacity .2s; }
+  #penbtn:hover, #penbtn.on { opacity: 1; }
+  #penbtn.on { border-color: #f5c38e; }
+  #pal { position: absolute; top: 12px; right: 62px; z-index: 6; display: none; gap: 8px; align-items: center;
+         background: #23262cdd; border: 1px solid #3a3e46; border-radius: 22px; padding: 6px 10px; }
+  #pal.on { display: flex; }
+  #pal .sw { width: 22px; height: 22px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
+  #pal .sw.sel { border-color: #ffffff; }
+  #pal button { font: 13px "Segoe UI", Arial; background: #1b1d22; color: #ececec; border: 1px solid #4a4f58; border-radius: 12px; padding: 2px 9px; cursor: pointer; }
+  #pal button.sel { border-color: #ffffff; }
+  #nav { position: fixed; bottom: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; opacity: .2; transition: opacity .2s; }
+  #nav:hover { opacity: 1; }
+  #nav button { background: #23262c; color: #ececec; border: 1px solid #4a4f58; border-radius: 6px; padding: 4px 14px; font-size: 15px; cursor: pointer; }
+  #count { color: #9aa0a8; font-size: 14px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 title -->
+<section class="slide">
+  <h1>Quadratics: a trap<br>and a JEE question</h1>
+  <p class="d" style="font-size:22px">See it first. Then the rule.</p>
+</section>
+
+<!-- 2 Trap 1, part 1 -->
+<section class="slide">
+  <h2>Trap 1: the one-root illusion</h2>
+  <div class="cols">
+    <div class="left">
+      <p class="step" data-o="1">x&sup2; + 2x + 3 = 0 and ax&sup2; + bx + c = 0 <span class="d">(real coefficients, a &ne; 0)</span> have a common root. Find a : b : c.</p>
+      <p class="step" data-o="6">Look at x&sup2; + 2x + 3 = 0:</p>
+      <p class="step y f" data-o="6">D = b&sup2; &minus; 4ac = (2)&sup2; &minus; 4(1)(3) = 4 &minus; 12 = &minus;8</p>
+      <p class="step" data-o="7"><span class="y k">D &lt; 0:</span> the parabola never touches the x-axis. No real root.</p>
+      <p class="step b" data-o="8"><math><mi>x</mi><mo>=</mo><mfrac><mrow><mo>&minus;</mo><mi>b</mi><mo>&plusmn;</mo><msqrt><mi>D</mi></msqrt></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>&minus;</mo><mn>2</mn><mo>&plusmn;</mo><msqrt><mo>&minus;</mo><mn>8</mn></msqrt></mrow><mn>2</mn></mfrac></math></p>
+      <p class="step b" data-o="9"><math><msqrt><mo>&minus;</mo><mn>8</mn></msqrt><mo>=</mo><msqrt><mn>8</mn></msqrt><mo>&middot;</mo><mi>i</mi><mo>=</mo><mn>2</mn><msqrt><mn>2</mn></msqrt><mi>i</mi><mspace width="0.8em"/><mo>&rArr;</mo><mspace width="0.8em"/><mi>x</mi><mo>=</mo><mfrac><mrow><mo>&minus;</mo><mn>2</mn><mo>&plusmn;</mo><mn>2</mn><msqrt><mn>2</mn></msqrt><mi>i</mi></mrow><mn>2</mn></mfrac><mo>=</mo><mo>&minus;</mo><mn>1</mn><mo>&plusmn;</mo><msqrt><mn>2</mn></msqrt><mi>i</mi></math></p>
+      <p class="step" data-o="10">In the form p &plusmn; iq: &nbsp;<span class="y k">p = &minus;1, q = <math><msqrt><mn>2</mn></msqrt></math>.</span> The two roots come as a pair.</p>
+    </div>
+    <div class="right">
+      <div class="step" data-o="7">
+        <svg class="g" id="g1" width="600" height="290" viewBox="0 0 600 290"></svg>
+        <div class="ro" id="g1ro"></div>
+        <div class="ctl">Drag the blue dot to move the curve. Drag the lavender dot along the x-axis.<button id="g1reset">Reset</button></div>
+      </div>
+      <div class="card step" data-o="2">
+        <div class="ct">Trap 1: The One-Root Illusion</div>
+        <p><span class="lab">Given</span> The equations have a common root.</p>
+        <p class="step" data-o="5"><span class="lab">The trap</span> &ldquo;A common root must mean exactly one.&rdquo; Is that true?</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 Trap 1, part 2 -->
+<section class="slide">
+  <h2>Can they share just one root?</h2>
+  <div class="cols">
+    <div class="left">
+      <p class="step" data-o="1">The equations share a root. Say it is p + iq = &minus;1 + <math><msqrt><mn>2</mn></msqrt></math> i.</p>
+      <p class="step" data-o="2">Real coefficients: a non-real root never comes alone. <span class="y k">p + iq always comes with p &minus; iq.</span></p>
+      <p class="step" data-o="4">So &minus;1 &minus; <math><msqrt><mn>2</mn></msqrt></math> i is a root of the second equation too. It has both roots, the same as x&sup2; + 2x + 3 = 0.</p>
+      <p class="step b f" data-o="5">Same roots &rarr; ax&sup2; + bx + c = a(x&sup2; + 2x + 3) &rarr; b = 2a, c = 3a</p>
+      <p class="step y k big" data-o="5">a : b : c = 1 : 2 : 3</p>
+      <p class="step l" data-o="7">Same with surds when a, b, c are rational: x&sup2; &minus; 2x &minus; 4 = 0 has roots <math><mn>1</mn><mo>&plusmn;</mo><msqrt><mn>5</mn></msqrt></math>. One comes, the other comes.</p>
+    </div>
+    <div class="right">
+      <div>
+        <svg class="g" id="g2" width="600" height="290" viewBox="0 0 600 290"></svg>
+        <div class="ro" id="g2ro"></div>
+        <div class="ctl">Drag the blue dot to move the curve. Drag the lavender dot along the x-axis.<button id="g2reset">Reset</button></div>
+      </div>
+      <div class="card">
+        <div class="ct">Trap 1: The One-Root Illusion</div>
+        <p><span class="lab">Given</span> The equations have a common root.</p>
+        <p><span class="lab">The trap</span> &ldquo;A common root must mean exactly one.&rdquo; Is that true?</p>
+        <p class="step" data-o="3"><span class="lab">The rule</span> For real coefficients, non-real roots come in conjugate pairs.</p>
+        <p class="step" data-o="6"><span class="lab">Apply it</span> Check b&sup2; &minus; 4ac first. If it is negative, the roots are non-real. This means the equations actually share both roots, completely changing your answer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 JEE question -->
+<section class="slide">
+  <h2>JEE Main 2026 <span class="d" style="font-size:18px">(21 January, shift 1)</span></h2>
+  <div class="cols">
+    <div class="left">
+      <p class="step" data-o="1">Let &alpha; and &beta; be the roots of x&sup2; + 2ax + (3a + 10) = 0 such that &alpha; &lt; 1 &lt; &beta;. Then the set of all possible values of a is:</p>
+      <div class="step opts" data-o="1"><div>(A) <math><mrow><mo>(</mo><mo>&minus;</mo><mi>&infin;</mi><mo>,</mo><mo>&minus;</mo><mfrac><mn>11</mn><mn>5</mn></mfrac><mo>)</mo></mrow></math> &cup; (5, &infin;)</div><div>(B) (&minus;&infin;, &minus;2) &cup; (5, &infin;)</div><div>(C) (&minus;&infin;, &minus;3)</div><div>(D) <math><mrow><mo>(</mo><mo>&minus;</mo><mi>&infin;</mi><mo>,</mo><mo>&minus;</mo><mfrac><mn>11</mn><mn>5</mn></mfrac><mo>)</mo></mrow></math></div></div>
+      <p class="step" data-o="2">Picture first: the x&sup2; coefficient is 1 &gt; 0, so the parabola opens upward.</p>
+      <p class="step" data-o="3">1 sits between the roots, so at x = 1 the curve is below the x-axis: <span class="y k">f(1) &lt; 0</span>.</p>
+      <p class="step b f" data-o="4">f(1) = 1&sup2; + 2a(1) + (3a + 10) = 1 + 2a + 3a + 10 = 5a + 11</p>
+      <p class="step b" data-o="5"><math><mn>5</mn><mi>a</mi><mo>+</mo><mn>11</mn><mo>&lt;</mo><mn>0</mn><mspace width="0.8em"/><mo>&rArr;</mo><mspace width="0.8em"/><mi>a</mi><mo>&lt;</mo><mo>&minus;</mo><mfrac><mn>11</mn><mn>5</mn></mfrac></math> <span class="d">&nbsp;(= &minus;2.2)</span></p>
+      <p class="step y k big" data-o="8">Answer (D): &nbsp;a &isin; <math><mrow><mo>(</mo><mo>&minus;</mo><mi>&infin;</mi><mo>,</mo><mo>&minus;</mo><mfrac><mn>11</mn><mn>5</mn></mfrac><mo>)</mo></mrow></math></p>
+    </div>
+    <div class="right">
+      <div class="step" data-o="2">
+        <svg class="g" id="g4" width="600" height="320" viewBox="0 0 600 320"></svg>
+        <div class="ro" id="g4ro"></div>
+        <div class="ctl">a <input type="range" id="g4a" aria-label="Parameter a" min="-6" max="7" step="0.1" value="-3"><button id="g4reset">Reset</button></div>
+      </div>
+      <div class="card step" data-o="9">
+        <div class="ct">Revision</div>
+        <p>Parabola opens upward and k lies between the roots &rarr; <span class="y">f(k) &lt; 0</span>. That one condition is enough.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<canvas id="ink" width="2560" height="1440"></canvas>
+<div id="pal"></div>
+<div id="penbtn" title="Pen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ececec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 3.5l4 4L8 20H4v-4z"/><path d="M14 6l4 4"/></svg></div>
+</div>
+<div id="nav"><button id="prev">Back</button><span id="count"></span><button id="next">Next</button><button id="fs">Full screen</button><span id="count2" style="color:#6d727a;font-size:13px">P: pen</span></div>
+
+<script>
+// ---------- stage scaling ----------
+const stage = document.getElementById('stage');
+function fit() { const s = Math.min(innerWidth / 1280, innerHeight / 720); stage.style.transform = `translate(-50%, -50%) scale(${s})`; }
+addEventListener('resize', fit); fit();
+
+// ---------- slides and grouped steps ----------
+const slides = [...document.querySelectorAll('.slide')];
+function groups(i) {
+  const m = new Map();
+  [...slides[i].querySelectorAll('.step')].forEach((e, j) => {
+    const o = e.dataset.o !== undefined ? Number(e.dataset.o) : 1000 + j;
+    if (!m.has(o)) m.set(o, []); m.get(o).push(e);
+  });
+  return [...m.keys()].sort((a, b) => a - b).map(k => m.get(k));
+}
+let cur = 0, shown = 0;
+function render() {
+  slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+  slides[cur].querySelectorAll('.step').forEach(e => e.classList.remove('on'));
+  groups(cur).slice(0, shown).forEach(g => g.forEach(e => e.classList.add('on')));
+  document.getElementById('count').textContent = (cur + 1) + ' / ' + slides.length;
+}
+function next() { if (shown < groups(cur).length) shown++; else if (cur < slides.length - 1) { cur++; shown = 0; } render(); }
+function prev() { if (shown > 0) shown--; else if (cur > 0) { cur--; shown = groups(cur).length; } render(); }
+document.getElementById('next').onclick = next;
+document.getElementById('prev').onclick = prev;
+document.getElementById('fs').onclick = () => document.documentElement.requestFullscreen();
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) return;
+  if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
+  if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+  if (e.key === 'f') document.documentElement.requestFullscreen();
+  pen.key(e);
+});
+// sliders and buttons give focus back to the page so the clicker keeps working
+document.addEventListener('pointerup', () => { const a = document.activeElement; if (a && (a.tagName === 'INPUT' || a.tagName === 'BUTTON')) a.blur(); });
+
+// ---------- graph helpers ----------
+const NS = 'http://www.w3.org/2000/svg';
+const fmt = v => { const r = Math.round(v * 100) / 100; return (Object.is(r, -0) ? 0 : r).toString().replace('-', '−'); };
+function poly(a, b, c, v = 'x') {
+  const t = [];
+  if (Math.abs(a) > 1e-9) t.push([a, v + '²']);
+  if (Math.abs(b) > 1e-9) t.push([b, v]);
+  if (Math.abs(c) > 1e-9 || !t.length) t.push([c, '']);
+  return t.map(([k, s], i) => {
+    const m = Math.abs(k), coef = (m === 1 && s) ? '' : fmt(m);
+    return (i ? (k < 0 ? ' − ' : ' + ') : (k < 0 ? '−' : '')) + coef + s;
+  }).join('');
+}
+function axes(svg, xr, yr, lab = 1) {
+  const W = +svg.getAttribute('width'), H = +svg.getAttribute('height');
+  const A = {
+    W, H, xr, yr,
+    X: x => (x - xr[0]) / (xr[1] - xr[0]) * W, Y: y => (yr[1] - y) / (yr[1] - yr[0]) * H,
+    IX: px => xr[0] + px / W * (xr[1] - xr[0]), IY: py => yr[1] - py / H * (yr[1] - yr[0]),
+    el(tag, at, parent = svg) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); parent.appendChild(e); return e; },
+    path(fn) { let d = ''; for (let i = 0; i <= 300; i++) { const x = xr[0] + (xr[1] - xr[0]) * i / 300; const y = Math.max(yr[0] - 20, Math.min(yr[1] + 20, fn(x))); d += (i ? 'L' : 'M') + A.X(x).toFixed(1) + ' ' + A.Y(y).toFixed(1); } return d; },
+    clampY: y => Math.max(yr[0], Math.min(yr[1], y)),
+  };
+  for (let i = Math.ceil(xr[0]); i <= xr[1]; i++) A.el('line', { x1: A.X(i), y1: 0, x2: A.X(i), y2: H, stroke: '#24272d' });
+  for (let j = Math.ceil(yr[0]); j <= yr[1]; j += (yr[1] - yr[0] > 16 ? 2 : 1)) A.el('line', { x1: 0, y1: A.Y(j), x2: W, y2: A.Y(j), stroke: '#24272d' });
+  A.el('line', { x1: 0, y1: A.Y(0), x2: W, y2: A.Y(0), stroke: '#9aa0a8', 'stroke-width': 2 });
+  A.el('line', { x1: A.X(0), y1: 0, x2: A.X(0), y2: H, stroke: '#9aa0a8', 'stroke-width': 2 });
+  for (let i = Math.ceil(xr[0]); i <= xr[1]; i++) if (i && i % lab === 0 && A.X(i) > 12 && A.X(i) < W - 12) {
+    const t = A.el('text', { x: A.X(i), y: A.Y(0) + 17, fill: '#9aa0a8', 'font-size': 13, 'text-anchor': 'middle' }); t.textContent = String(i).replace('-', '−');
+  }
+  const xl = A.el('text', { x: W - 14, y: A.Y(0) - 8, fill: '#9aa0a8', 'font-size': 14 }); xl.textContent = 'x';
+  return A;
+}
+function pt(svg, e) { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); }
+function drag(svg, h, move, redraw) {
+  h.addEventListener('pointerdown', e => { h.setPointerCapture(e.pointerId); e.preventDefault(); e.stopPropagation(); });
+  h.addEventListener('pointermove', e => { if (h.hasPointerCapture(e.pointerId)) { move(pt(svg, e)); redraw(); } });
+}
+const snap = v => Math.round(v * 4) / 4;
+
+// ---------- Trap 1 graph: y = (x - h)^2 + k, starts as x^2 + 2x + 3 ----------
+function trap1(id) {
+  const svg = document.getElementById(id), ro = document.getElementById(id + 'ro');
+  const A = axes(svg, [-5, 4], [-4, 9]);
+  const S = { h: -1, k: 2, t: 1 };
+  const curve = A.el('path', { fill: 'none', stroke: '#9ccff2', 'stroke-width': 4 });
+  const tl = A.el('line', { stroke: '#cdb9f2', 'stroke-width': 2, 'stroke-dasharray': '5 5' });
+  const tp = A.el('circle', { r: 6, fill: '#cdb9f2' });
+  const tt = A.el('text', { fill: '#cdb9f2', 'font-size': 15 });
+  const rl = A.el('g', {});
+  const v = A.el('circle', { r: 10, fill: '#9ccff2', stroke: '#1b1d22', 'stroke-width': 3, class: 'handle' });
+  const th = A.el('circle', { r: 9, fill: '#cdb9f2', stroke: '#1b1d22', 'stroke-width': 3, class: 'handle' });
+  const f = x => (x - S.h) ** 2 + S.k;
+  function draw() {
+    curve.setAttribute('d', A.path(f));
+    v.setAttribute('cx', A.X(S.h)); v.setAttribute('cy', A.Y(S.k));
+    const ft = f(S.t), yy = A.Y(A.clampY(ft));
+    th.setAttribute('cx', A.X(S.t)); th.setAttribute('cy', A.Y(0));
+    tl.setAttribute('x1', A.X(S.t)); tl.setAttribute('x2', A.X(S.t)); tl.setAttribute('y1', A.Y(0)); tl.setAttribute('y2', yy);
+    tp.setAttribute('cx', A.X(S.t)); tp.setAttribute('cy', yy);
+    tt.setAttribute('x', A.X(S.t) + 10); tt.setAttribute('y', yy + (ft < 0 ? 20 : -8)); tt.textContent = 'f(' + fmt(S.t) + ') = ' + fmt(ft);
+    rl.innerHTML = '';
+    const b = -2 * S.h, c = S.h * S.h + S.k, D = b * b - 4 * c;
+    let r;
+    if (S.k <= 0) {
+      const s = Math.sqrt(-S.k);
+      (s ? [S.h - s, S.h + s] : [S.h]).forEach(x => A.el('circle', { cx: A.X(x), cy: A.Y(0), r: 7, fill: '#f2e7a0' }, rl));
+      r = s ? 'two real roots: x = ' + fmt(S.h - s) + ', ' + fmt(S.h + s) : 'one repeated root: x = ' + fmt(S.h);
+    } else { const q = Math.sqrt(S.k), qs = Math.abs(q - Math.round(q)) < 1e-9 ? (Math.round(q) === 1 ? '' : fmt(q)) : '√' + fmt(S.k); r = 'no real root: x = ' + fmt(S.h) + ' ± ' + qs + ' i'; }
+    ro.innerHTML = '<span class="b k">y = ' + poly(1, b, c) + '</span> &nbsp; D = ' + fmt(D) + '<br><span class="y">' + r + '</span>';
+  }
+  for (const [handle, label] of [[v,'Vertex'], [th,'Test point']]) {
+    handle.setAttribute('tabindex', '0');
+    handle.setAttribute('aria-label', label + ' (arrow keys)');
+    handle.addEventListener('keydown', e => {
+      if (!e.key.startsWith('Arrow')) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const dx = e.key === 'ArrowRight' ? .25 : e.key === 'ArrowLeft' ? -.25 : 0;
+      const dy = e.key === 'ArrowUp' ? .25 : e.key === 'ArrowDown' ? -.25 : 0;
+      const key = handle === v ? 'h' : 't';
+      S[key] = Math.max(-4.75, Math.min(3.75, S[key] + dx));
+      if (handle === v) S.k = Math.max(-3.75, Math.min(8.75, S.k + dy));
+      draw();
+    });
+  }
+  drag(svg, v, p => { S.h = Math.max(-4.75, Math.min(3.75, snap(A.IX(p.x)))); S.k = Math.max(-3.75, Math.min(8.75, snap(A.IY(p.y)))); }, draw);
+  drag(svg, th, p => { S.t = Math.max(-4.75, Math.min(3.75, snap(A.IX(p.x)))); }, draw);
+  document.getElementById(id + 'reset').onclick = () => { Object.assign(S, { h: -1, k: 2, t: 1 }); draw(); };
+  draw();
+}
+for (const id of ['g1', 'g2']) if (document.getElementById(id)) trap1(id);
+
+// ---------- JEE graph: y = x^2 + 2ax + 3a + 10 ----------
+(function () {
+  if (!document.getElementById('g4')) return;
+  const svg = document.getElementById('g4'), ro = document.getElementById('g4ro'), sl = document.getElementById('g4a');
+  const A = axes(svg, [-8, 8], [-14, 18], 2);
+  const curve = A.el('path', { fill: 'none', stroke: '#9ccff2', 'stroke-width': 4 });
+  const ml = A.el('line', { stroke: '#cdb9f2', 'stroke-width': 2, 'stroke-dasharray': '5 5' });
+  const mp = A.el('circle', { r: 7, fill: '#cdb9f2' });
+  const mt = A.el('text', { fill: '#cdb9f2', 'font-size': 15 });
+  const rl = A.el('g', {});
+  function draw() {
+    const a = +sl.value, f = x => x * x + 2 * a * x + 3 * a + 10;
+    curve.setAttribute('d', A.path(f));
+    const f1 = 5 * a + 11, yy = A.Y(A.clampY(f1));
+    ml.setAttribute('x1', A.X(1)); ml.setAttribute('x2', A.X(1)); ml.setAttribute('y1', A.Y(0)); ml.setAttribute('y2', yy);
+    mp.setAttribute('cx', A.X(1)); mp.setAttribute('cy', yy);
+    mt.setAttribute('x', A.X(1) + 10); mt.setAttribute('y', yy + (f1 < 0 ? 20 : -8)); mt.textContent = 'f(1) = ' + fmt(f1);
+    rl.innerHTML = '';
+    const q = a * a - 3 * a - 10;
+    let r;
+    if (q > 1e-9) {
+      const s = Math.sqrt(q), al = -a - s, be = -a + s;
+      [[al, 'α'], [be, 'β']].forEach(([x, n]) => {
+        if (x < -8 || x > 8) return;
+        A.el('circle', { cx: A.X(x), cy: A.Y(0), r: 7, fill: '#f2e7a0' }, rl);
+        const t = A.el('text', { x: A.X(x) - 5, y: A.Y(0) - 12, fill: '#f2e7a0', 'font-size': 17, 'font-weight': 700 }, rl); t.textContent = n;
+      });
+      r = 'α = ' + fmt(al) + ', β = ' + fmt(be) + (Math.abs(f1) < 1e-9 ? ' &nbsp;<b>1 is a root (endpoint excluded)</b>' : f1 < 0 ? ' &nbsp;<b>1 is between the roots</b>' : ' &nbsp;1 is not between the roots');
+    } else r = Math.abs(q) < 1e-9 ? 'D = 0, repeated root x = ' + fmt(-a) : 'D &lt; 0, no real roots';
+    ro.innerHTML = '<span class="b k">a = ' + fmt(a) + ': &nbsp;y = ' + poly(1, 2 * a, 3 * a + 10) + '</span><br><span class="l">f(1) = 5a + 11 = ' + fmt(f1) + (f1 < 0 ? ' &lt; 0' : f1 > 0 ? ' &gt; 0' : ' = 0') + '</span> &nbsp; <span class="y">' + r + '</span>';
+  }
+  sl.addEventListener('input', draw);
+  document.getElementById('g4reset').onclick = () => { sl.value = -3; draw(); };
+  draw();
+})();
+// ---------- pen: P toggles, 1-6 colours, E eraser, C clears this slide, Ctrl+Z undo ----------
+const pen = (function () {
+  const cv = document.getElementById('ink'), cx = cv.getContext('2d'), pal = document.getElementById('pal');
+  const cols = ['#ececec', '#9ccff2', '#f5c38e', '#f2e7a0', '#cdb9f2', '#a8e6c1'];
+  const ink = {};                      // slide index -> list of strokes
+  let on = false, col = cols[1], erase = false, cur_s = null;
+  cx.scale(2, 2); cx.lineCap = 'round'; cx.lineJoin = 'round';
+  cols.forEach((c, i) => { const d = document.createElement('div'); d.className = 'sw'; d.style.background = c; d.title = String(i + 1); d.onclick = () => pick(i); pal.appendChild(d); });
+  const bE = document.createElement('button'); bE.textContent = 'Eraser'; bE.onclick = () => { erase = !erase; mark(); }; pal.appendChild(bE);
+  const bC = document.createElement('button'); bC.textContent = 'Clear'; bC.onclick = () => clear(); pal.appendChild(bC);
+  const bU = document.createElement('button'); bU.textContent = 'Undo'; bU.onclick = () => { list().pop(); redraw(); }; pal.appendChild(bU);
+  const pb = document.getElementById('penbtn'); pb.onclick = () => toggle();
+  function pick(i) { col = cols[i]; erase = false; mark(); }
+  function mark() { [...pal.querySelectorAll('.sw')].forEach((d, i) => d.classList.toggle('sel', !erase && cols[i] === col)); bE.classList.toggle('sel', erase); }
+  function list() { return ink[cur] || (ink[cur] = []); }
+  function redraw() {
+    cx.clearRect(0, 0, 1280, 720);
+    for (const s of list()) {
+      cx.strokeStyle = s.c; cx.lineWidth = 4; cx.beginPath();
+      const p = s.p; cx.moveTo(p[0][0], p[0][1]);
+      if (p.length === 1) cx.lineTo(p[0][0] + 0.1, p[0][1]);
+      for (let i = 1; i < p.length - 1; i++) { const mx = (p[i][0] + p[i + 1][0]) / 2, my = (p[i][1] + p[i + 1][1]) / 2; cx.quadraticCurveTo(p[i][0], p[i][1], mx, my); }
+      if (p.length > 1) cx.lineTo(p[p.length - 1][0], p[p.length - 1][1]);
+      cx.stroke();
+    }
+  }
+  function xy(e) { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * 1280 / r.width, (e.clientY - r.top) * 720 / r.height]; }
+  function rub(q) { const l = list(); for (let i = l.length - 1; i >= 0; i--) if (l[i].p.some(p => Math.hypot(p[0] - q[0], p[1] - q[1]) < 14)) l.splice(i, 1); redraw(); }
+  cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); const q = xy(e); if (erase) { rub(q); return; } cur_s = { c: col, p: [q] }; list().push(cur_s); redraw(); });
+  cv.addEventListener('pointermove', e => { if (!cv.hasPointerCapture(e.pointerId)) return; const q = xy(e); if (erase) { rub(q); return; } if (cur_s) { cur_s.p.push(q); redraw(); } });
+  cv.addEventListener('pointerup', () => { cur_s = null; });
+  function toggle() { on = !on; cv.classList.toggle('on', on); pal.classList.toggle('on', on); pb.classList.toggle('on', on); mark(); }
+  function clear() { ink[cur] = []; redraw(); }
+  return {
+    redraw,
+    key(e) {
+      if (e.target.tagName === 'INPUT') return;
+      const k = e.key.toLowerCase();
+      if (k === 'p') toggle();
+      else if (on && k >= '1' && k <= '6') pick(+k - 1);
+      else if (on && k === 'e') { erase = !erase; mark(); }
+      else if (on && k === 'c') clear();
+      else if (k === 'z' && (e.ctrlKey || e.metaKey)) { list().pop(); redraw(); }
+    }
+  };
+})();
+const _render = render;
+render = function () { _render(); pen.redraw(); };
+render();
+</script>
+</body>
+</html>
