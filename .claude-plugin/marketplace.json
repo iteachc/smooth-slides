@@ -4,13 +4,13 @@
     "name": "iteachc"
   },
   "metadata": {
-    "description": "Claude Code workflow for reviewing, fixing and building practice-test slide decks."
+    "description": "Build and review interactive HTML lessons and PowerPoint decks from topics, screenshots or existing slides. Includes an offline teaching demo and screen recording guidance."
   },
   "plugins": [
     {
       "name": "smooth-slides",
       "source": "./",
-      "description": "Practice-test deck review (playbook, gotchas, templates, python-pptx tools) plus a pilot deck-builder skill."
+      "description": "Build and review interactive HTML lessons and PowerPoint decks from topics, screenshots or existing slides. Includes an offline teaching demo and screen recording guidance."
     }
   ]
 }

@@ -1,22 +1,40 @@
 # Smooth Slides
 
-A free, shareable workflow for reviewing, fixing and **building** Olympiad practice-test slide
-decks (Google Slides or PowerPoint) with [Claude Code](https://claude.com/claude-code).
+Turn a screen grab, a topic or an existing PowerPoint into a lesson you can teach, check and record. Start with a browser lesson for live teaching, or keep an editable PowerPoint when your team needs it.
 
-It installs two skills:
+**[Open the interactive quadratics demo file](skills/show-tell-teaching-page/template.html)**. Select **Download raw file** and open it in a browser. No installation or sign-in is needed to teach from it. Press Right to reveal steps, drag the graph handles, try the slider and press P to annotate. Press P again to return to the graph.
 
-- **`olympiad-deck-review`** checks an existing deck: it solves every question, finds wrong keys and
-  bad working, and fixes a copy.
-- **`deck-builder`** (pilot) builds a new class deck from a topic and grade, then checks it with the review skill.
+## Try it with one lesson
 
-It was put together by a teacher who reviews practice-test decks for content creators, and is
-shared pro bono. If you build question decks, you can use it to check your own work before
-it reaches students.
+Give your assistant a screen grab with student details removed, a few teaching notes or a PPTX. After [installation](#quick-start), try one of these requests.
 
-**This repo contains no creators' decks, no client questions and no student data.** The only
-questions are original examples written for this repo. Bring your own deck.
+> Turn this screenshot into an offline HTML lesson. Keep my method. Ask for a prediction, show the diagram and reveal one step at a time. Give me separate recording cues.
 
----
+> Convert this PowerPoint into interactive HTML. Preserve my examples, diagrams and answer order. Flag anything you cannot reproduce.
+
+> Review this HTML lesson or PPT. Solve the questions independently, check every reveal and tell me what a student could misunderstand.
+
+## What to try in the demo
+
+On the common-root screen, ask whether “a common root” means exactly one. Let learners predict before revealing the conjugate. On the final screen move the slider from −2.3 to −2.2 to −2.1. Ask why the middle value is excluded. Reset before starting another recording.
+
+Use Right or Space to advance, Left to go back and F for full screen. With the pen off, drag a point or focus it with Tab and use the arrow keys. With the pen on, choose colours with 1–6, erase with E, undo with Ctrl+Z and clear the current screen with C.
+
+## From preparation to recording
+
+1. Pick one learning goal. Start with a question the learner can attempt.
+2. Show an example before stating the rule. Use a diagram, a slider or a reveal when it helps explain a change.
+3. Apply [one content review](skills/olympiad-deck-review/content-checks.md) to both formats. Check reasoning as well as answers.
+4. Rehearse with a clicker and pen. Record a short test, check the smallest text and reset before teaching.
+5. Share the checked lesson and a practice task. Keep private source material and teaching notes separate.
+
+## Three skills
+
+- [show-tell-teaching-page](skills/show-tell-teaching-page/SKILL.md) builds interactive HTML and supports lecture feedback and [PowerPoint conversion](skills/show-tell-teaching-page/conversion.md).
+- [olympiad-deck-review](skills/olympiad-deck-review/SKILL.md) checks content and records corrections.
+- [deck-builder](skills/deck-builder/SKILL.md) builds editable PowerPoint practice decks.
+
+The following sections cover the original practice-test workflow in more detail.
 
 ## Who it is for
 
