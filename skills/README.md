@@ -1,6 +1,6 @@
 # Skills
 
-Three Claude Code skills:
+Three teaching skills for Codex, Claude Code or a compatible assistant. See the [quick start](../README.md#quick-start) for Codex and independent review with Gemini in Antigravity.
 
 - `show-tell-teaching-page/` builds offline HTML lessons from topics, screenshots and PowerPoint.
 
@@ -8,7 +8,7 @@ Three Claude Code skills:
 - `deck-builder/` (pilot): build a new class deck from a topic and grade. Its `scripts/` need
   `pip install python-pptx pymupdf pillow lxml`.
 
-## Install
+## Install in Claude Code
 
 **Easiest:** install the plugin (see the main README):
 `/plugin marketplace add iteachc/smooth-slides` then `/plugin install smooth-slides@smooth-slides`.
