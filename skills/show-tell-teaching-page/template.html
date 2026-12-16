@@ -238,7 +238,6 @@ function trap1(id) {
   const curve = A.el('path', { fill: 'none', stroke: '#9ccff2', 'stroke-width': 4 });
   const tl = A.el('line', { stroke: '#cdb9f2', 'stroke-width': 2, 'stroke-dasharray': '5 5' });
   const tp = A.el('circle', { r: 6, fill: '#cdb9f2' });
-  const tt = A.el('text', { fill: '#cdb9f2', 'font-size': 15 });
   const rl = A.el('g', {});
   const v = A.el('circle', { r: 10, fill: '#9ccff2', stroke: '#1b1d22', 'stroke-width': 3, class: 'handle' });
   const th = A.el('circle', { r: 9, fill: '#cdb9f2', stroke: '#1b1d22', 'stroke-width': 3, class: 'handle' });
@@ -250,7 +249,6 @@ function trap1(id) {
     th.setAttribute('cx', A.X(S.t)); th.setAttribute('cy', A.Y(0));
     tl.setAttribute('x1', A.X(S.t)); tl.setAttribute('x2', A.X(S.t)); tl.setAttribute('y1', A.Y(0)); tl.setAttribute('y2', yy);
     tp.setAttribute('cx', A.X(S.t)); tp.setAttribute('cy', yy);
-    tt.setAttribute('x', A.X(S.t) + 10); tt.setAttribute('y', yy + (ft < 0 ? 20 : -8)); tt.textContent = 'f(' + fmt(S.t) + ') = ' + fmt(ft);
     rl.innerHTML = '';
     const b = -2 * S.h, c = S.h * S.h + S.k, D = b * b - 4 * c;
     let r;
@@ -259,7 +257,7 @@ function trap1(id) {
       (s ? [S.h - s, S.h + s] : [S.h]).forEach(x => A.el('circle', { cx: A.X(x), cy: A.Y(0), r: 7, fill: '#f2e7a0' }, rl));
       r = s ? 'two real roots: x = ' + fmt(S.h - s) + ', ' + fmt(S.h + s) : 'one repeated root: x = ' + fmt(S.h);
     } else { const q = Math.sqrt(S.k), qs = Math.abs(q - Math.round(q)) < 1e-9 ? (Math.round(q) === 1 ? '' : fmt(q)) : '√' + fmt(S.k); r = 'no real root: x = ' + fmt(S.h) + ' ± ' + qs + ' i'; }
-    ro.innerHTML = '<span class="b k">y = ' + poly(1, b, c) + '</span> &nbsp; D = ' + fmt(D) + '<br><span class="y">' + r + '</span>';
+    ro.innerHTML = '<span class="b k">y = ' + poly(1, b, c) + '</span> &nbsp; D = ' + fmt(D) + ' &nbsp; <span class="l">f(' + fmt(S.t) + ') = ' + fmt(ft) + '</span><br><span class="y">' + r + '</span>';
   }
   for (const [handle, label] of [[v,'Vertex'], [th,'Test point']]) {
     handle.setAttribute('tabindex', '0');
@@ -291,7 +289,6 @@ for (const id of ['g1', 'g2']) if (document.getElementById(id)) trap1(id);
   const curve = A.el('path', { fill: 'none', stroke: '#9ccff2', 'stroke-width': 4 });
   const ml = A.el('line', { stroke: '#cdb9f2', 'stroke-width': 2, 'stroke-dasharray': '5 5' });
   const mp = A.el('circle', { r: 7, fill: '#cdb9f2' });
-  const mt = A.el('text', { fill: '#cdb9f2', 'font-size': 15 });
   const rl = A.el('g', {});
   function draw() {
     const a = +sl.value, f = x => x * x + 2 * a * x + 3 * a + 10;
@@ -299,7 +296,6 @@ for (const id of ['g1', 'g2']) if (document.getElementById(id)) trap1(id);
     const f1 = 5 * a + 11, yy = A.Y(A.clampY(f1));
     ml.setAttribute('x1', A.X(1)); ml.setAttribute('x2', A.X(1)); ml.setAttribute('y1', A.Y(0)); ml.setAttribute('y2', yy);
     mp.setAttribute('cx', A.X(1)); mp.setAttribute('cy', yy);
-    mt.setAttribute('x', A.X(1) + 10); mt.setAttribute('y', yy + (f1 < 0 ? 20 : -8)); mt.textContent = 'f(1) = ' + fmt(f1);
     rl.innerHTML = '';
     const q = a * a - 3 * a - 10;
     let r;
@@ -308,7 +304,7 @@ for (const id of ['g1', 'g2']) if (document.getElementById(id)) trap1(id);
       [[al, 'α'], [be, 'β']].forEach(([x, n]) => {
         if (x < -8 || x > 8) return;
         A.el('circle', { cx: A.X(x), cy: A.Y(0), r: 7, fill: '#f2e7a0' }, rl);
-        const t = A.el('text', { x: A.X(x) - 5, y: A.Y(0) - 12, fill: '#f2e7a0', 'font-size': 17, 'font-weight': 700 }, rl); t.textContent = n;
+        const t = A.el('text', { x: A.X(x) + (x === al ? 14 : -14), 'text-anchor': 'middle', y: A.Y(0) - 12, fill: '#f2e7a0', stroke: '#1b1d22', 'stroke-width': 4, 'paint-order': 'stroke', 'pointer-events': 'none', 'font-size': 17, 'font-weight': 700 }, rl); t.textContent = n;
       });
       r = 'α = ' + fmt(al) + ', β = ' + fmt(be) + (Math.abs(f1) < 1e-9 ? ' &nbsp;<b>1 is a root (endpoint excluded)</b>' : f1 < 0 ? ' &nbsp;<b>1 is between the roots</b>' : ' &nbsp;1 is not between the roots');
     } else r = Math.abs(q) < 1e-9 ? 'D = 0, repeated root x = ' + fmt(-a) : 'D &lt; 0, no real roots';

@@ -39,6 +39,7 @@ Choose an interaction only if it helps the learner answer a question. For chemis
 - MCQ options in a 2x2 grid (`.opts`).
 
 ## Interactive graphs
+- Place changing function values in a dedicated readout below the plot, matching the marker colour. Keep labels clear of curves and handles. Test the full range, including points near the edges.
 - Draggable parabola (`trap1('gX')` in the template): blue dot = vertex, lavender dot on the x-axis reads f(x) with
   its sign ("f(1) < 0: below the x-axis"); readout shows y = ..., D, roots (real, or p ± q i with √ form); Reset.
 - Parameter graphs: a slider (e.g. `a`) redraws the curve, marks α and β, and reports f(k) and whether k lies
