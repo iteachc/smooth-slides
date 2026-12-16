@@ -1,9 +1,11 @@
 ---
 name: deck-builder
-description: Build a new Olympiad-style class deck (.pptx) from a topic and grade. Use when asked to create, generate or draft a practice-test or teaching deck on a topic, e.g. "make a G7 acids and bases deck". Writes original questions, verifies every key with the olympiad-deck-review method, and builds click-by-click solution slides in the creators' house style, with every image need flagged for the art team or a diagram bot.
+description: For HTML or an open teaching format, route to show-tell-teaching-page. Build a new Olympiad-style class deck (.pptx) from a topic and grade. Use when asked to create, generate or draft a practice-test or teaching deck on a topic, e.g. "make a G7 acids and bases deck". Writes original questions, verifies every key with the olympiad-deck-review method, and builds click-by-click solution slides in the creators' house style, with every image need flagged for the art team or a diagram bot.
 ---
 
 # Deck Builder
+
+For a live teaching presentation with the format open, use [show-tell-teaching-page](../show-tell-teaching-page/SKILL.md). It also converts existing PowerPoint lessons to HTML. For PowerPoint follow this workflow and apply the [shared content checks](../olympiad-deck-review/content-checks.md).
 
 Turns a **topic + grade** into a class deck with questions, theory, worked solutions and revision.
 Pair it with the `olympiad-deck-review` skill: this skill **builds** decks, and that one **checks** them.

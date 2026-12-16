@@ -1,6 +1,6 @@
 ---
 name: olympiad-deck-review
-description: Review and verify Olympiad or practice-test slide decks (.pptx). Use for any practice-test deck: checking answer keys, finding errors or contradictions across questions and solution slides, writing a Review and Fixes Log for the deck's creators, applying content fixes to a copy of the deck, writing verified solutions for teaching, or running a second blind review with Gemini (Antigravity) and merging it.
+description: Review and verify Olympiad or practice-test slide decks (.pptx), interactive HTML lessons and lecture screenshots. Use for checking answer keys, finding errors or contradictions across questions and solution slides, writing a Review and Fixes Log for the deck's creators, applying content fixes to a copy of the deck, writing verified solutions for teaching, or running a second blind review with Gemini (Antigravity) and merging it.
 ---
 
 # Olympiad Deck Review
@@ -12,6 +12,10 @@ This skill is the short version. Everything else lives in this skill's own folde
 - `GOTCHAS.md`: mistakes that bite everyone once. Read it before extracting or fixing.
 - `templates/`: Review, Fixes Log, Verified Solutions, Review 2 brief.
 - `tools/`: python-pptx and Google Slides helpers (see below).
+
+## Start with the content
+
+Apply [the shared content checks](content-checks.md) to every format. For HTML, use the rendered browser states and identify each finding by screen, reveal and control value. For screenshots, review only the visible evidence. Use the reporting templates below as needed. Skip PowerPoint extraction, patching and packaging for these formats. For mixed material compare corresponding states across both formats.
 
 ## Ask first
 

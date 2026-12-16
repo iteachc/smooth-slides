@@ -1,0 +1,6 @@
+# Convert an existing PowerPoint lesson
+
+1. Render the source slides. Read the visible layout, speaker notes, diagrams and animation sequence. If animation playback is unavailable, label the inferred order for review. Keep a private mapping of slide number, teaching point, reveal order, assets and notes.
+2. Map each teaching moment to a section. Combine repeated build frames into ordered reveals. Preserve question wording, units, answer order, diagrams and source credits. Split crowded frames at natural pauses. Use editable text, MathML and inline SVG. Use a cropped image for an essential figure when redrawing would change its meaning.
+3. Translate a useful animation into a reveal, slider or drag with an observable result. Preserve static content where interaction adds nothing. Flag unsupported media, complex triggers and missing fonts. Provide a labelled still or transcript where possible. Keep hidden notes, comments and answer keys out of initial view. Never embed confidential speaker notes in the HTML.
+4. Compare each final state against the corresponding rendered source. Check all intermediate states for premature answers. Run the same independent content review as for PowerPoint. Deliver the local HTML and a short list of meaningful deviations or unresolved items. Conversion is a teaching rebuild, not a guarantee of pixel-perfect playback.
