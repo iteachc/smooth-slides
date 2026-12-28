@@ -8,6 +8,10 @@ Open it in a browser without downloading anything or signing in. A laptop or des
 
 For offline teaching, [open the HTML source](skills/show-tell-teaching-page/template.html) and choose **Download raw file**.
 
+## See a finished example
+
+[Exact and Inexact Differentials](examples/exact-inexact-differentials/README.md) is a real lesson made this way, with the slides, the published video, the build log and who did each step.
+
 ## Try it with one lesson
 
 Give your assistant a screen grab with student details removed, a few teaching notes or a PPTX. Choose a [workflow](#quick-start) and try one of these requests.
