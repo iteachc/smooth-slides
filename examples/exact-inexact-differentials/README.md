@@ -1,5 +1,7 @@
 # Example: Exact and Inexact Differentials
 
+For teachers: this page is about how the lesson was made. Students only need the video.
+
 A real lesson made with this workflow, from topic to published video. It is shown as it happened, slips included.
 
 - **Video:** [Why We Write dU = δq + δw](https://youtu.be/lQahWL_TU5w) (16:42)
@@ -23,6 +25,10 @@ It was a back and forth between a person and the bots, not one pass.
 - The review of the recording found slips of the tongue, such as saying "negative 555" for heat when the slide showed +555 J. It also found a few places that needed a caption. These were fixed in post-production, with no re-recording.
 - The edited cut was reviewed again. One trim had left the vacuum graph on the wrong slider position, so that was patched before upload.
 - The slides linked above are the recorded version. A few on-screen corrections, such as "can be nonzero" for a closed loop of q or w, appear only in the video.
+
+## What we would do differently
+
+Check the slides before recording, especially any point you are not sure about. The slides said that the closed loop of q or w is not zero. The teacher was not sure of that point but used what the assistant had written. The review after recording caught it: the loop *can* be nonzero, but it does not have to be. A caption fixed it this time. An independent check of the slides first would have been easier.
 
 ## Why it did not matter which bot was used
 
