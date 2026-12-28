@@ -21,7 +21,7 @@ A chronological log of the iterations, educator feedback, and technical fixes us
 1. **Don't spoil the graph at step 0 (Slide 2):** Showing all paths and toggle buttons immediately distracted students from listening.
    - *Fix:* Split into **two slides**. Slide 2 starts **bare** with only `A (4 bar, 1 L)` and `B (1 bar, 4 L)`, defines **Path 1** (`P_ext = 4 bar`, irreversible) and **Path 2** (`P_ext = 1 bar`, irreversible) physically *before* asking the quick guess, and draws each path/area only when its step arrives.
 2. **Unpack jargon and derive formulas (Slide 3):** Dropping `−4 ln 4` without defining *isothermal* or showing `P = 4/V` jumped too fast.
-   - *Fix:* Dedicated **Path 3: reversible isothermal** slide defining *isothermal* + *reversible*, showing `PV = 4 ⇒ P = 4/V ⇒ −∫(4/V) dV = −4 ln(4/1) ≈ −555 J`, then unlocking the compare buttons.
+   - *Fix:* Dedicated **Path 3: reversible isothermal** slide defining *isothermal* + *reversible*, showing `PV = 4 ⇒ P = 4/V ⇒ −∫(4/V) dV = −4 ln(4/1) ≈ −5.55 bar·L ≈ −555 J` (1 bar·L = 100 J), then unlocking the compare buttons.
 3. **Explain the physical "why" (Slide 4):**
    - *Fix:* Explicitly explained why thin `P_ext·dV` strips give area under `P–V`; replaced *"no heat content"* with **"heat is transient energy"**; clarified `q` and `w` are **scalars** (signs track direction, not vectors); reserved `d` for state functions, `δ`/`đ` for path functions, and `∂` for partial derivatives.
 4. **Visual hierarchy & SVG subscripts (Slide 5 — Piston):**
