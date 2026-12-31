@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>/*TITLE*/</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #111215; overflow: hidden; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #ececec; }
+  #stage { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; background: #1b1d22; overflow: hidden; }
+  .slide { position: absolute; inset: 0; padding: 28px 40px; box-sizing: border-box; display: none; }
+  .slide.active { display: block; }
+  #ink { position: absolute; inset: 0; width: 1280px; height: 720px; pointer-events: none; z-index: 5; touch-action: none; user-select: none; -webkit-user-select: none; }
+  #ink.on { pointer-events: auto; cursor: crosshair; touch-action: none; }
+  #penbtn { position: absolute; bottom: 12px; right: 14px; z-index: 7; width: 38px; height: 38px; border-radius: 50%;
+            background: #23262c; border: 1px solid #4a4f58; display: flex; align-items: center; justify-content: center;
+            cursor: pointer; opacity: .6; transition: opacity .2s; }
+  #penbtn:hover, #penbtn.on { opacity: 1; }
+  #penbtn.on { border-color: #f5c38e; }
+  #pal { position: absolute; bottom: 12px; right: 62px; z-index: 6; display: none; gap: 8px; align-items: center;
+         background: #23262cdd; border: 1px solid #3a3e46; border-radius: 22px; padding: 6px 10px; }
+  #pal.on { display: flex; }
+  #pal .sw { width: 22px; height: 22px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
+  #pal .sw.sel { border-color: #ffffff; }
+  #pal button { font: 13px "Segoe UI", Arial; background: #1b1d22; color: #ececec; border: 1px solid #4a4f58; border-radius: 12px; padding: 2px 9px; cursor: pointer; }
+  #pal button.sel { border-color: #ffffff; }
+  #nav { position: fixed; bottom: 8px; left: 50%; transform: translateX(-50%); z-index: 9; display: flex; gap: 10px; align-items: center; opacity: .75; }
+  body.rec #nav { display: none; }
+  #nav:hover { opacity: 1; }
+  #nav button { background: #23262c; color: #ececec; border: 1px solid #4a4f58; border-radius: 6px; padding: 4px 14px; font-size: 15px; cursor: pointer; }
+  #count { color: #9aa0a8; font-size: 14px; }
+
+.slide{padding:42px 68px}
+header{font:600 18px Segoe UI;letter-spacing:3px;color:#9ccff2;text-transform:uppercase}
+h2{font-size:44px;font-weight:550;margin:36px 0 0}
+.step{opacity:0;transition:opacity .2s}
+.step.on{opacity:1}
+#nav{display:none} /* arrow keys move, F is full screen, P is the pen */
+svg .accent{stroke:#f5c38e;stroke-width:4;fill:none}
+header{font-size:30px;letter-spacing:1px;text-transform:none}
+
+.overview{margin-top:44px;display:grid;gap:26px}
+.goal{display:grid;grid-template-columns:270px 1fr;align-items:center;font-size:32px}
+.goal b{font-size:26px}
+.recall{display:grid;gap:22px;margin-top:34px}
+.recall div{font-size:27px;line-height:1.35}
+.recall strong{display:block;font-weight:500;color:#a8e6c1}
+
+#pal.on~#penbtn{z-index:9}#pal.on{z-index:8}
+/* pen bottom right; the chapter names hide while it is open */
+#stage.pen footer{opacity:0}
+#pal{background:#23262c}
+
+header{position:absolute;left:68px;top:18px}
+h2{position:absolute;left:68px;top:62px;margin:0;font-size:40px;line-height:1.2}
+.art{position:absolute;inset:0;width:1280px;height:720px}
+.art text{font-family:"Segoe UI",Arial,sans-serif}
+.t{position:absolute;line-height:1.25}
+.t sub,.t sup{font-size:.62em;line-height:0}
+.t b{color:inherit;font-weight:600}
+footer{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:center;align-items:baseline;gap:30px;z-index:2;pointer-events:none}
+footer span{font:400 12px "Segoe UI",Arial,sans-serif;color:#59616b;transition:color .5s,font-size .5s}
+footer span.here{font-size:15px;color:#b9cbd8}
+/* optional extra: butter-yellow frame and tag */
+.slide.extra{border-radius:44px;background:linear-gradient(145deg,#302c20,#1b1d22 52%);box-shadow:inset 0 0 0 3px #f2d36b}
+.slide.extra:after{content:'Good to know';position:absolute;top:28px;right:84px;background:#ffe28a;color:#30250a;font:650 24px "Segoe UI",Arial,sans-serif;padding:7px 20px;border-radius:8px}
+.flow{position:absolute;line-height:1.32}
+.flow p{margin:0 0 20px}
+.flow b{color:inherit;font-weight:600}
+.step{transition:opacity .25s}
+</style></head><body><div id="stage">
+<canvas id="ink" width="2560" height="1440"></canvas>
+<div id="pal"></div>
+<div id="penbtn" title="Pen (P)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ececec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 3.5l4 4L8 20H4v-4z"/><path d="M14 6l4 4"/></svg></div>
+</div>
+<div id="nav"><button id="prev">Back</button><span id="count"></span><button id="next">Next</button><button id="fs">Full screen</button><span style="color:#6d727a;font-size:13px">P: pen</span></div>
+
+<script>
+/*KIT*/
+/*LESSON*/
+// ---------- stage scaling ----------
+const stage = document.getElementById('stage');
+function fit() { const s = Math.min(innerWidth / 1280, innerHeight / 720); stage.style.transform = `translate(-50%, -50%) scale(${s})`; }
+addEventListener('resize', fit); fit();
+
+// ---------- slides and grouped steps ----------
+const slides = [...document.querySelectorAll('.slide')];
+const count = slides.map(s => Math.max(0, ...[...s.querySelectorAll('[data-o],[data-out]')].flatMap(e => [Number(e.dataset.o) || 0, Number(e.dataset.out) || 0])));
+let cur = 0, shown = 0;
+function render() {
+  slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+  slides[cur].querySelectorAll('.step').forEach(e => e.classList.toggle('on', Number(e.dataset.o) <= shown && !(e.dataset.out && Number(e.dataset.out) <= shown)));
+  document.querySelectorAll('footer span').forEach((e, i) => e.classList.toggle('here', i === Number(slides[cur].dataset.ch)));
+  SIMS.forEach(s => s.step(shown, s.sec === slides[cur]));
+}
+function next() { if (shown < count[cur]) shown++; else if (cur < slides.length - 1) { cur++; shown = 0; } render(); }
+function prev() { if (shown > 0) shown--; else if (cur > 0) { cur--; shown = count[cur]; } render(); }
+document.getElementById('next').onclick = next;
+document.getElementById('prev').onclick = prev;
+document.getElementById('fs').onclick = () => document.documentElement.requestFullscreen();
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) return;
+  if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
+  if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+  if (e.key === 'f' || e.key === 'F') document.documentElement.requestFullscreen();
+  pen.key(e);
+});
+stage.addEventListener('click',e=>{if(!e.target.closest('#penbtn,#pal,#ink,.hold'))next()});
+document.addEventListener('pointerup', () => { const a = document.activeElement; if (a && (a.tagName === 'INPUT' || a.tagName === 'BUTTON')) a.blur(); });
+
+const pen = (function () {
+  const cv = document.getElementById('ink'), cx = cv.getContext('2d'), pal = document.getElementById('pal');
+  const cols = ['#ececec', '#9ccff2', '#f5c38e', '#f2e7a0', '#cdb9f2', '#a8e6c1'];
+  const DEFAULT_PEN_INDEX = 3; // 0=white, 1=blue, 2=peach, 3=yellow, 4=lavender, 5=mint
+  const ink = {};
+  let on = false, col = cols[DEFAULT_PEN_INDEX], erase = false, cur_s = null;
+  cx.scale(2, 2); cx.lineCap = 'round'; cx.lineJoin = 'round';
+  cols.forEach((c, i) => { const d = document.createElement('div'); d.className = 'sw'; d.style.background = c; d.title = String(i + 1); d.onclick = () => pick(i); pal.appendChild(d); });
+  const bE = document.createElement('button'); bE.textContent = 'Eraser'; bE.onclick = () => { erase = !erase; mark(); }; pal.appendChild(bE);
+  const bC = document.createElement('button'); bC.textContent = 'Clear'; bC.onclick = () => clear(); pal.appendChild(bC);
+  const bU = document.createElement('button'); bU.textContent = 'Undo'; bU.onclick = () => { list().pop(); redraw(); }; pal.appendChild(bU);
+  const pb = document.getElementById('penbtn'); pb.onclick = () => toggle();
+  function pick(i) { col = cols[i]; erase = false; mark(); }
+  function mark() { [...pal.querySelectorAll('.sw')].forEach((d, i) => d.classList.toggle('sel', !erase && cols[i] === col)); bE.classList.toggle('sel', erase); }
+  function list() { return ink[cur] || (ink[cur] = []); }
+  function redraw() {
+    cx.clearRect(0, 0, 1280, 720);
+    for (const s of list()) {
+      cx.strokeStyle = s.c; cx.lineWidth = 4; cx.beginPath();
+      const p = s.p; cx.moveTo(p[0][0], p[0][1]);
+      if (p.length === 1) cx.lineTo(p[0][0] + 0.1, p[0][1]);
+      for (let i = 1; i < p.length - 1; i++) { const mx = (p[i][0] + p[i + 1][0]) / 2, my = (p[i][1] + p[i + 1][1]) / 2; cx.quadraticCurveTo(p[i][0], p[i][1], mx, my); }
+      if (p.length > 1) cx.lineTo(p[p.length - 1][0], p[p.length - 1][1]);
+      cx.stroke();
+    }
+  }
+  function xy(e) { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * 1280 / r.width, (e.clientY - r.top) * 720 / r.height]; }
+  function rub(q) { const l = list(); for (let i = l.length - 1; i >= 0; i--) if (l[i].p.some(p => Math.hypot(p[0] - q[0], p[1] - q[1]) < 14)) l.splice(i, 1); redraw(); }
+  let activeId = null;
+  function endStroke(e) { if (e && activeId !== null && e.pointerId !== activeId) return; cur_s = null; activeId = null; }
+  function addPts(e) {
+    const evs = (typeof e.getCoalescedEvents === 'function') ? e.getCoalescedEvents() : [e];
+    for (const ev of (evs.length ? evs : [e])) {
+      const q = xy(ev);
+      if (erase) rub(q); else if (cur_s) cur_s.p.push(q);
+    }
+    redraw();
+  }
+  cv.addEventListener('pointerdown', e => {
+    // Ignore palm/finger while another pointer (e.g. S Pen) is actively drawing
+    if (activeId !== null && e.pointerId !== activeId) return;
+    e.preventDefault(); e.stopPropagation();
+    activeId = e.pointerId;
+    try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+    const q = xy(e);
+    if (erase) { rub(q); return; }
+    cur_s = { c: col, p: [q] }; list().push(cur_s); redraw();
+  }, { passive: false });
+  cv.addEventListener('pointermove', e => {
+    if (activeId === null || e.pointerId !== activeId) return;
+    e.preventDefault(); e.stopPropagation();
+    addPts(e);
+  }, { passive: false });
+  cv.addEventListener('pointerup', endStroke);
+  cv.addEventListener('pointercancel', endStroke);
+  cv.addEventListener('lostpointercapture', endStroke);
+  cv.addEventListener('touchstart', e => { if (on) e.preventDefault(); }, { passive: false });
+  cv.addEventListener('touchmove', e => { if (on) e.preventDefault(); }, { passive: false });
+  function toggle() { on = !on; cv.classList.toggle('on', on); pal.classList.toggle('on', on); stage.classList.toggle('pen', on); pb.classList.toggle('on', on); mark(); }
+  function clear() { ink[cur] = []; redraw(); }
+  return {
+    redraw,
+    key(e) {
+      if (e.target.tagName === 'INPUT') return;
+      const k = e.key.toLowerCase();
+      if (k === 'p') toggle();
+      else if (on && k >= '1' && k <= '6') pick(+k - 1);
+      else if (on && k === 'e') { erase = !erase; mark(); }
+      else if (on && k === 'c') clear();
+      else if (k === 'z' && (e.ctrlKey || e.metaKey)) { list().pop(); redraw(); }
+    }
+  };
+})();
+const _render = render;
+render = function () { _render(); pen.redraw(); };
+{ const h = /^#(\d+)\.(\d+)$/.exec(location.hash); if (h) { cur = Math.min(slides.length, +h[1]) - 1; shown = Math.min(count[cur], +h[2]); } }
+render();
+// Recording view: add ?record to the address to hide the buttons
+if (new URLSearchParams(location.search).has('record')) document.body.classList.add('rec');
+</script>
+</body>
+</html>

@@ -8,6 +8,12 @@ Open it in a browser without downloading anything or signing in. A laptop or des
 
 For offline teaching, [open the HTML source](skills/show-tell-teaching-page/template.html) and choose **Download raw file**.
 
+## New: chemistry video slides
+
+[![Slides from the aromaticity lesson](skills/chemistry-video-slides/example/preview.png)](https://iteachc.github.io/smooth-slides/aromaticity/)
+
+Came here from our YouTube video? **[Open the aromaticity lesson](https://iteachc.github.io/smooth-slides/aromaticity/)**, read **[how to make your own](skills/chemistry-video-slides/README.md)**, or see **[how we made this one, mistakes included](skills/chemistry-video-slides/HOW-WE-MADE-THIS.md)**. One picture per slide, one new thing per click, and you do the talking.
+
 ## Try it with one lesson
 
 Give your assistant a screen grab with student details removed, a few teaching notes or a PPTX. Choose a [workflow](#quick-start) and try one of these requests.
@@ -54,7 +60,7 @@ Provide the relevant SKILL.md, its linked instructions and the template as files
    /plugin install smooth-slides@smooth-slides
    ```
 
-   This brings in the whole workflow (playbook, gotchas, templates, tools) as three skills.
+   This brings in the whole workflow (playbook, gotchas, templates, tools) as four skills.
    Restart Claude Code if it asks.
 3. Optional: copy `CLAUDE.md.template` into your folder as `CLAUDE.md` and fill in the blanks.
 4. Install the tools Claude needs:
@@ -77,8 +83,9 @@ Provide the relevant SKILL.md, its linked instructions and the template as files
 4. Rehearse with a clicker and pen. Record a short test, check the smallest text and reset before teaching.
 5. Share the checked lesson and a practice task. Keep private source material and teaching notes separate.
 
-## Three skills
+## Four skills
 
+- [chemistry-video-slides](skills/chemistry-video-slides/README.md) builds chemistry lessons to record a video over.
 - [show-tell-teaching-page](skills/show-tell-teaching-page/SKILL.md) builds interactive HTML and supports lecture feedback and [PowerPoint conversion](skills/show-tell-teaching-page/conversion.md).
 - [olympiad-deck-review](skills/olympiad-deck-review/SKILL.md) checks content and records corrections.
 - [deck-builder](skills/deck-builder/SKILL.md) builds editable PowerPoint practice decks.
@@ -143,6 +150,7 @@ Two rules sit above everything else:
 | `skills/olympiad-deck-review/tools/pptx_fixer/` | Safe python-pptx helpers: fix text split across runs, move or clone shapes, add click animations, swap images |
 | `skills/olympiad-deck-review/tools/gslides_builder/` | Helpers that build Google Slides API requests, for the Google Slides connector route |
 | `skills/deck-builder/` | The deck-builder skill (pilot): `SKILL.md`, `scripts/deckkit.py`, draft figures, a full example |
+| `skills/chemistry-video-slides/` | Chemistry slides to talk over: teacher guide, tool, one full lesson, a starter lesson |
 | `skills/README.md` | Installing without the plugin system (copy the folder by hand) |
 | `CLAUDE.md.template` | Starter project instructions for Claude Code |
 

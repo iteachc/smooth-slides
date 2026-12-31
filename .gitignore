@@ -21,6 +21,10 @@ out/
 *.html
 *.htm
 !skills/show-tell-teaching-page/template.html
+!skills/chemistry-video-slides/tool/shell.html
+!skills/chemistry-video-slides/example/*.html
+!skills/chemistry-video-slides/example/preview.png
+!skills/chemistry-video-slides/example/before-after.png
 *.docx
 *.webp
 *.mp4
