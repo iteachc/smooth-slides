@@ -4,19 +4,38 @@
 
 One lesson, from slides to a finished 14-minute video. This is what really happened, mistakes included. You do not need to get it right the first time. You need a way to catch what is wrong.
 
-**The short version:** AI drafts the slides. The teacher says what is wrong, and every correction becomes a rule. A second AI checks the chemistry. The teacher clicks through and asks every silly question. Then record in one go, and repair the slips.
+**The short version:** Claude drafts the slides. The teacher says what is wrong, and every correction becomes a rule. Codex checks the work. The teacher clicks through and asks every silly question. Then record in one go, and let Claude repair the slips.
+
+**What we used**
+
+| Tool | What it did |
+|---|---|
+| Claude Code | Built the slides and edited the video |
+| Codex | Reviewed the slides and the recording |
+| Free Gemini API | Turned the recording into text |
+| GitHub | Kept every file and every rule in one place |
+
+You can start with just one assistant. What matters is that whoever checks the work is not the one who made it.
 
 ## 1. How we built the slides
 
-The slides took far more work than the recording. The first version was correct, and still not good to teach from. This is how it got better, with prompts you can copy.
+Once the slides are sorted, recording is really easy. While you make the slides, you are also deciding the storyboard.
 
-### Start with what you already have
-We gave Claude an old class deck to show how much text we like, the NCERT chapter for facts and numbers, and one topic. No long plan. We asked for one lesson first, not ten.
+### Give your inputs
+We told Claude three things:
+- **What to teach:** the key points, from NCERT or whatever you teach from.
+- **The teaching flow:** what comes first, what comes next, and where students usually get stuck.
+- **The kind of visuals:** simple ones, so that a lesson does not use up too many tokens. That matters when you make many. We have built about 80 lessons this way.
 
-> Read SKILL.md. Build one lesson on **aromaticity** for Class 11. My old slides are in this folder: use them for the level and the order, do not copy them. Take facts and numbers from the textbook chapter I attached.
+**Copy this to your AI:**
+
+> Read SKILL.md. Build a lesson on **aromaticity** for Class 11. These are the points I want to teach, in this order: [your points]. Take facts and numbers from NCERT. Keep the visuals simple: one picture per slide, one new thing per click.
+
+### Plan big, get one right, then go fast
+We made a long plan of topics first. Then we got one lesson right, this one. Then we asked for ten more in one go. We watched the first seven, and that feedback went into all the rest.
 
 ### React to it like a teacher
-The first version had too many words. Every complaint became a rule:
+The first version was correct, and still not good to teach from. Every complaint became a rule:
 
 | What we did not like | The rule it became |
 |---|---|
@@ -26,14 +45,11 @@ The first version had too many words. Every complaint became a rule:
 | I had to scribble on the slide to explain it | Every bond, electron and arrow is already drawn and comes in on a click |
 | It starts with a definition | Start with something to guess: how long are the bonds in benzene? |
 | It looks like a company presentation | Dark background, plain words, a question as the heading |
-| The rule comes from nowhere | Show the thing, then name it. The reason comes before the rule |
+| "4n + 2" appears with no reason | Show the idea first, then give the formula |
 
-> Too much text on slides 3 and 5. I will say that part. Keep only the picture and one line of up to 7 words, and show one thing per click.
+**Copy this to your AI:**
 
-### Save the rules, so you never repeat yourself
-This is the step that saves the most time. We asked Claude to write every correction into one file, [SKILL.md](SKILL.md). The next lesson starts from those rules, not from zero.
-
-> Add what I just told you to SKILL.md as a short rule, so you follow it in every lesson.
+> Too much text on slides 3 and 5. I will say that part. Keep only the picture and one short line, and show one thing per click.
 
 ### Give the lesson a shape
 Ours goes like this:
@@ -46,13 +62,27 @@ Ours goes like this:
 7. "Your turn"
 8. Back to the first question, then a three-line summary
 
-### Check it twice before you see it
+### Check it before you see it
 - **Every click:** a small tool clicks through the lesson, forward and back, and lists text that overlaps or runs off the screen. This lesson has 19 slides and 85 clicks.
-- **The chemistry:** a second AI that did not build the slides checks every number, structure and claim. Words like "always" and "never" get extra attention.
+- **The chemistry:** a separate Claude chat, which had not built the slides, checked the facts first. Codex reviewed the slides after that.
 
-> You did not make these slides. Check every number, structure, arrow and claim against a textbook. Tell me what is wrong, what is unclear and what you could not confirm.
+**Copy this to the AI that checks:**
 
-Then it is your turn, and that is the part no tool can do.
+> Please check these slides, which another AI made. Is all the chemistry correct? Tell me what is wrong and what could confuse a student. Do not change anything, just give me a list.
+
+## How two bots remember and work together
+
+AI assistants are very good tools with very small memories. A new chat knows nothing about yesterday's chat. So the memory has to live outside the chat, in files.
+
+**One shared place.** The slides, the rules and the notes are files in one folder, saved on GitHub. Every version is kept, so you can always go back. Keep it private while you work, and make public only what you want to share.
+
+**Each bot has its own rules file.** Claude Code reads `CLAUDE.md` and Codex reads `AGENTS.md` at the start of a chat, so you do not explain yourself again. The rules for making slides are in one more file, [SKILL.md](SKILL.md). For example, we told Codex to check the chemistry thoroughly but to suggest as few edits as possible. That is written down, so its next review follows it too.
+
+**They talk through files.** Claude and Codex never speak to each other directly. Claude builds. Codex reads the files and writes its review as another file. Claude reads the review and makes the fixes. The teacher decides when they disagree.
+
+**Copy this to your AI, each time you correct it:**
+
+> Add what I just told you to your rules file as one short rule, so you follow it every time.
 
 ## 2. The teacher got confused, and that was the useful part
 Before recording, the teacher clicked through and said whatever was unclear. If the teacher has to stop and think, a student will be lost.
@@ -69,8 +99,12 @@ Before recording, the teacher clicked through and said whatever was unclear. If 
 ## 3. Recorded in one go
 Screen recording, voice, a mouse and the slides' own pen. No script. The slides say what comes next.
 
-## 4. A second AI reviewed the recording
-Another assistant worked from a transcript and listed what to fix and, just as useful, what to leave alone. We did not do everything it said. We re-recorded one line, made two short cuts and left the small slips.
+## 4. Codex reviewed the recording
+First, the free Gemini API turned the recording into text with times. It handles Indian accents very well. Free use has a limit, but it was enough for our 14 minutes. Two tips:
+- Read the text once before you use it. Ours heard "delocalised" as "D-localized", and got a few other chemistry words wrong.
+- On the free plan, Google may use what you upload to improve its products. Use it for your own lessons, not for recordings with students in them.
+
+Then Codex listed what to fix and, just as useful, what to leave alone. We did not do everything it said. We re-recorded one line, made two short cuts and left the small slips.
 
 ## 5. The repairs
 
