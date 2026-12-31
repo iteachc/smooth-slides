@@ -27,6 +27,19 @@ A hook a beginner can look at and guess; three short goals; the idea in small st
 - Name every molecule the teacher will say aloud, the starting one above all. If only the product is labelled, the teacher reads out the product's name by mistake (this happened: cyclohexane said for cyclohexene).
 - Tell the teacher which facts you are unsure of. They must check the chemistry before recording.
 
+## Mistakes we already made
+- Show how one picture becomes the next. No sudden steps: break the bond, move the atom, then show the product.
+- Reactions the way students meet them: reactant, arrow, reagent and conditions over the arrow, product.
+- A lone pair pushed into a bond needs a second arrow, or an atom ends up with too many bonds.
+- When two groups leave, the pi bond forms in the same step.
+- A true rule with its condition dropped is wrong: "alcohols boil higher than alkanes" needs "of similar mass".
+- The right result with the wrong reason. If you are unsure of the reason, show only what happens.
+- A caption stays until the next one replaces it. Give every step of a moving picture its own caption.
+- Every click changes something. No empty last click.
+- A comparison goes in a small table with one short reason each. Bring the rows in one at a time.
+- If the lesson opens with a puzzle, return to it at the end and answer it.
+- When the teacher corrects something, add it to this file as a short rule.
+
 ## Build
 Paths below start from the folder that holds this file. If you installed it as a plugin, save lessons in the teacher's own folder instead of `my-lessons`.
 

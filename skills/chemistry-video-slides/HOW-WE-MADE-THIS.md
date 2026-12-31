@@ -4,10 +4,55 @@
 
 One lesson, from slides to a finished 14-minute video. This is what really happened, mistakes included. You do not need to get it right the first time. You need a way to catch what is wrong.
 
-**The short version:** AI builds the slides. The teacher clicks through and asks every silly question. The slides get fixed. The teacher records in one go. AI reviews the recording and repairs the slips.
+**The short version:** AI drafts the slides. The teacher says what is wrong, and every correction becomes a rule. A second AI checks the chemistry. The teacher clicks through and asks every silly question. Then record in one go, and repair the slips.
 
-## 1. Claude built the slides
-The teacher gave the topic and the style: one picture per slide, one new thing per click, few words. Claude wrote the lesson and tested every click.
+## 1. How we built the slides
+
+The slides took far more work than the recording. The first version was correct, and still not good to teach from. This is how it got better, with prompts you can copy.
+
+### Start with what you already have
+We gave Claude an old class deck to show how much text we like, the NCERT chapter for facts and numbers, and one topic. No long plan. We asked for one lesson first, not ten.
+
+> Read SKILL.md. Build one lesson on **aromaticity** for Class 11. My old slides are in this folder: use them for the level and the order, do not copy them. Take facts and numbers from the textbook chapter I attached.
+
+### React to it like a teacher
+The first version had too many words. Every complaint became a rule:
+
+| What we did not like | The rule it became |
+|---|---|
+| Too much text. Students either read or listen | The picture teaches, the voice explains. One short line under the picture |
+| Everything appears at once | One new thing per click |
+| Hard to read on a phone | Bigger letters, fewer words |
+| I had to scribble on the slide to explain it | Every bond, electron and arrow is already drawn and comes in on a click |
+| It starts with a definition | Start with something to guess: how long are the bonds in benzene? |
+| It looks like a company presentation | Dark background, plain words, a question as the heading |
+| The rule comes from nowhere | Show the thing, then name it. The reason comes before the rule |
+
+> Too much text on slides 3 and 5. I will say that part. Keep only the picture and one line of up to 7 words, and show one thing per click.
+
+### Save the rules, so you never repeat yourself
+This is the step that saves the most time. We asked Claude to write every correction into one file, [SKILL.md](SKILL.md). The next lesson starts from those rules, not from zero.
+
+> Add what I just told you to SKILL.md as a short rule, so you follow it in every lesson.
+
+### Give the lesson a shape
+Ours goes like this:
+1. A question anyone can guess at
+2. Three short goals
+3. The idea, one small step at a time
+4. The rule
+5. Examples in the same layout, so that only the chemistry changes
+6. One tempting wrong answer: 6 electrons, but the loop is broken
+7. "Your turn"
+8. Back to the first question, then a three-line summary
+
+### Check it twice before you see it
+- **Every click:** a small tool clicks through the lesson, forward and back, and lists text that overlaps or runs off the screen. This lesson has 19 slides and 85 clicks.
+- **The chemistry:** a second AI that did not build the slides checks every number, structure and claim. Words like "always" and "never" get extra attention.
+
+> You did not make these slides. Check every number, structure, arrow and claim against a textbook. Tell me what is wrong, what is unclear and what you could not confirm.
+
+Then it is your turn, and that is the part no tool can do.
 
 ## 2. The teacher got confused, and that was the useful part
 Before recording, the teacher clicked through and said whatever was unclear. If the teacher has to stop and think, a student will be lost.
