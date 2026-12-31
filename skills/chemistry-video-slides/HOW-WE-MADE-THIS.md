@@ -1,5 +1,7 @@
 # How we made the aromaticity video
 
+**[Watch the video](https://youtu.be/sk1uY7RKlTU)** (14 minutes)
+
 One lesson, from slides to a finished 14-minute video. This is what really happened, mistakes included. You do not need to get it right the first time. You need a way to catch what is wrong.
 
 **The short version:** AI builds the slides. The teacher clicks through and asks every silly question. The slides get fixed. The teacher records in one go. AI reviews the recording and repairs the slips.

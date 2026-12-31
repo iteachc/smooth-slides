@@ -12,7 +12,7 @@ For offline teaching, [open the HTML source](skills/show-tell-teaching-page/temp
 
 [![Slides from the aromaticity lesson](skills/chemistry-video-slides/example/preview.png)](https://iteachc.github.io/smooth-slides/aromaticity/)
 
-Came here from our YouTube video? **[Open the aromaticity lesson](https://iteachc.github.io/smooth-slides/aromaticity/)**, read **[how to make your own](skills/chemistry-video-slides/README.md)**, or see **[how we made this one, mistakes included](skills/chemistry-video-slides/HOW-WE-MADE-THIS.md)**. One picture per slide, one new thing per click, and you do the talking.
+Came here from our [YouTube video](https://youtu.be/sk1uY7RKlTU)? **[Open the aromaticity lesson](https://iteachc.github.io/smooth-slides/aromaticity/)**, read **[how to make your own](skills/chemistry-video-slides/README.md)**, or see **[how we made this one, mistakes included](skills/chemistry-video-slides/HOW-WE-MADE-THIS.md)**. One picture per slide, one new thing per click, and you do the talking.
 
 ## Try it with one lesson
 

@@ -9,6 +9,8 @@ Made by iTeachChem for our YouTube lessons. Free for any teacher to use and chan
 ## See one first (2 minutes)
 **[Open the aromaticity lesson](https://iteachc.github.io/smooth-slides/aromaticity/)** on a laptop or desktop. Press the right arrow key to go forward, left arrow to go back, **F** for full screen, **P** (or the button at the bottom right) for a pen.
 
+**[Watch the video we recorded with it](https://youtu.be/sk1uY7RKlTU)**.
+
 To keep a copy that works without internet, open the [Smooth Slides page](https://github.com/iteachc/smooth-slides), click the green **Code** button, then **Download ZIP**. Unzip it. The lesson is in `skills/chemistry-video-slides/example`.
 
 To make a video, press **F** for full screen and record your screen while you talk.
