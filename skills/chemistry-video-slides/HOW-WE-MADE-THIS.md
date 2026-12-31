@@ -15,7 +15,7 @@ One lesson, from slides to a finished 14-minute video. This is what really happe
 | Free Gemini API | Turned the recording into text |
 | GitHub | Kept every file and every rule in one place |
 
-You can start with just one assistant. What matters is that whoever checks the work is not the one who made it.
+You can start with just one assistant. The prompts on this page work exactly as they are: copy, paste, and answer what your AI asks you. What matters is that whoever checks the work is not the one who made it.
 
 ## 1. How we built the slides
 
@@ -27,9 +27,9 @@ We told Claude three things:
 - **The teaching flow:** what comes first, what comes next, and where students usually get stuck.
 - **The kind of visuals:** simple ones, so that a lesson does not use up too many tokens. That matters when you make many. We have built about 80 lessons this way.
 
-**Copy this to your AI:**
+**Copy this to your AI.** There is nothing to fill in. It will ask you for your topic and your points.
 
-> Read SKILL.md. Build a lesson on **aromaticity** for Class 11. These are the points I want to teach, in this order: [your points]. Take facts and numbers from NCERT. Keep the visuals simple: one picture per slide, one new thing per click.
+> Read SKILL.md. I am a teacher and I want to make a lesson. Before you build anything, ask me these questions, one at a time: What is the topic? Which class is it for? Which points do I want to teach, and in what order? Where do my students get stuck? Which textbook should the facts come from? When I have answered, show me the list of slides. Build them only after I say yes. Keep the visuals simple: one picture per slide, one new thing per click.
 
 ### Plan big, get one right, then go fast
 We made a long plan of topics first. Then we got one lesson right, this one. Then we asked for ten more in one go. We watched the first seven, and that feedback went into all the rest.
@@ -49,7 +49,7 @@ The first version was correct, and still not good to teach from. Every complaint
 
 **Copy this to your AI:**
 
-> Too much text on slides 3 and 5. I will say that part. Keep only the picture and one short line, and show one thing per click.
+> There is too much text on these slides. I will say that part myself. On every slide, keep only the picture and one short line, and show one new thing per click.
 
 ### Give the lesson a shape
 Ours goes like this:

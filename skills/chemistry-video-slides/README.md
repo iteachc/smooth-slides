@@ -23,9 +23,9 @@ You do not need to write code. An AI assistant that can work with files on your 
 
 1. Install [Claude Code](https://claude.com/claude-code) (it needs a paid Claude plan), [Python](https://www.python.org/downloads/) and [Node.js](https://nodejs.org) version 22 or later.
 2. In the folder you unzipped, open `skills/chemistry-video-slides` in Claude Code.
-3. Paste this and change the topic:
+3. Paste this exactly as it is. There is nothing to fill in, it will ask you:
 
-> Read SKILL.md, then build a lesson on **Markovnikov's rule** for Class 11 students. Save it in my-lessons. Check every slide and tell me any fact you are unsure of.
+> Read SKILL.md. I am a teacher and I want to make a lesson. Before you build anything, ask me these questions, one at a time: What is the topic? Which class is it for? Which points do I want to teach, and in what order? Where do my students get stuck? Which textbook should the facts come from? When I have answered, show me the list of slides. Build them only after I say yes. Keep the visuals simple: one picture per slide, one new thing per click. Save the lesson in my-lessons, check every slide, and tell me any fact you are unsure of.
 
 4. Open the finished `.html` file from `my-lessons` and click through it.
 5. Say what you want changed, in your own words: "this label is confusing", "show the hydrogen being added", "remove this slide".
