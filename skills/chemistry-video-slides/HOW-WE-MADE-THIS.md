@@ -42,7 +42,6 @@ The recording was done at about 10:20 in the evening. The finished video was rea
 ## What we would tell another teacher
 - **Say it when you are confused.** The best fixes came from "I don't get this".
 - **Put a name on every molecule you will say aloud.** You read what is on the screen.
-- **Press F for full screen, not F11.** With F11 the browser bar can drop down when your mouse goes near the top.
 - **One slip does not need a new recording.** Re-record the sentence on the same microphone.
 - **Do not fix everything.** Fix what is wrong. Leave what is only imperfect.
 - **AI can check levels and frames, but listen to every join yourself.**

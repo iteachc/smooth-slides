@@ -11,7 +11,7 @@ Made by iTeachChem for our YouTube lessons. Free for any teacher to use and chan
 
 To keep a copy that works without internet, open the [Smooth Slides page](https://github.com/iteachc/smooth-slides), click the green **Code** button, then **Download ZIP**. Unzip it. The lesson is in `skills/chemistry-video-slides/example`.
 
-To make a video, press **F** for full screen, wait 3 seconds, then record your screen while you talk. Use F, not F11: with F11 the browser bar can drop into your video.
+To make a video, press **F** for full screen and record your screen while you talk.
 
 ## See how we made it
 **[The whole process, mistakes included](HOW-WE-MADE-THIS.md):** the questions that changed the slides, the slips in the recording and how we repaired them.
